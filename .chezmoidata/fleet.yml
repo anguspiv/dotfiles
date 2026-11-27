@@ -28,6 +28,14 @@ fleet:
       #     --item-title "SSH - iPad Pro 11 (Blink)" --field public_key
       - comment: "iPad Pro 11 (Blink Shell) — Proton Pass"
         key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPbrHqJuLRi1dIZvOTUKL9tAK+0BkDKFzORMRRVVNd4c angusp@ipad-pro-11-blink"
+      # iPhone running Prompt 3, over the tailnet. Private half is the Proton
+      # Pass item "SSH - iPhone (Prompt 3)" in the Personal vault, imported
+      # into Prompt 3 as an Imported Key by hand (docs/REMOTE_ACCESS.md).
+      # Public half fetched with:
+      #   pass-cli item view --vault-name Personal \
+      #     --item-title "SSH - iPhone (Prompt 3)" --field public_key
+      - comment: "iPhone (Prompt 3) — Proton Pass"
+        key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHtISRfAisKVf479M2dGlv9SX5AMhf8thjKeBj0WG6rv angusp@iphone-prompt3"
     # Nothing SSHes in to the laptop or the work machine. Remote access is
     # one-directional by design: the laptop is a client, the Mini is the target.
     light: []

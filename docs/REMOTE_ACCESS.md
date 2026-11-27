@@ -129,6 +129,46 @@ Mini. A key added to `authorized_keys` by hand is removed on the next apply;
    creates it otherwise, so the same command works first time and every time
    after.
 
+## 3a. iPhone: Tailscale and Prompt 3
+
+The iPhone (`iphone181` in `tailscale status`, tailnet IP `100.67.184.35`)
+works like the iPad, with Prompt 3 in place of Blink. Its key is the Proton
+Pass item `SSH - iPhone (Prompt 3)` (Personal vault), generated the same way
+as in section 2:
+
+```bash
+pass-cli item create ssh-key generate --vault-name Personal \
+  --title "SSH - iPhone (Prompt 3)" --comment angusp@iphone-prompt3
+pass-cli item view --vault-name Personal \
+  --item-title "SSH - iPhone (Prompt 3)" --field public_key
+```
+
+The public half is in `.chezmoidata/fleet.yml` under
+`sshAuthorizedKeys.personal`. The tailnet ACL needs a grant for the iPhone
+too (section 0): `tcp:22` and `udp:60000-61000` from `100.67.184.35` to the
+Mini.
+
+1. Install **Tailscale** from the App Store, sign in to the same tailnet.
+2. Install **Prompt 3** (Panic, App Store). It has a built-in mosh client.
+3. Import the key: open the Proton Pass app, open `SSH - iPhone (Prompt 3)`,
+   copy the private key. In Prompt 3: Keys > `+` > Imported Key, paste, name
+   it `iphone`. The vault item stays the source of truth.
+4. Add the server:
+
+   | Field | Value |
+   | --- | --- |
+   | Nickname | `mini` |
+   | Host | `angusp-mac-mini` |
+   | Port | `22` |
+   | User | `angusp` |
+   | Authentication | Key `iphone` |
+   | Mosh | On |
+   | Mosh server | `/opt/homebrew/bin/mosh-server` |
+   | Startup command | `tmux new -A -s main` |
+
+5. Connect by tapping `mini`. The startup command attaches to the same
+   `main` tmux session the iPad and laptop use.
+
 ## 4. Laptop
 
 `mosh` is installed on the `light` profile too. The `mini` ssh alias already
