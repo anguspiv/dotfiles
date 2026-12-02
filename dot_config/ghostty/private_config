@@ -859,7 +859,7 @@ initial-command = "${HOME}/.config/ghostty/launch-shell.sh"
 # received.
 #
 # This is primarily useful for scripts or debugging.
-wait-after-command = false
+wait-after-command = true
 
 # The number of milliseconds of runtime below which we consider a process exit
 # to be abnormal. This is used to show an error message when the process exits
@@ -1589,7 +1589,7 @@ config-default-files = true
 
 # Confirms that a surface should be closed before closing it. This defaults to
 # true. If set to false, surfaces will close without any confirmation.
-confirm-close-surface = false
+confirm-close-surface = true
 
 # Whether or not to quit after the last surface is closed.
 #
