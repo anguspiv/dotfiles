@@ -35,6 +35,35 @@ claude_plugins:
       source:
         source: github
         repo: obra/superpowers-marketplace
+    # --- Mirrored from the desktop app's claude.ai account plugins ----------
+    # Account plugins do not follow the work/home split (different accounts),
+    # so the dev ones are declared here from their GitHub marketplaces. Keys
+    # match each repo's .claude-plugin/marketplace.json "name".
+    agent-engineering:
+      source:
+        source: github
+        repo: otaviobarros/agent-engineering
+    mattpocock:
+      source:
+        source: github
+        repo: mattpocock/skills
+    agent-handoff:
+      source:
+        source: github
+        repo: WillowRyu/agent-handoff
+    humanizer:
+      source:
+        source: github
+        repo: blader/humanizer
+    orbit-plugin:
+      source:
+        source: github
+        repo: Recusive/Orbit-plugin
+    # Large community catalogue; only writing-quality is enabled from it.
+    community-agent-plugins:
+      source:
+        source: github
+        repo: Israelmusondaayliffe/plugins
   enabled:
     # document-skills = docx, pdf, pptx, xlsx. All four wanted, no extras.
     # example-skills is deliberately NOT here: it bundles 12 skills to deliver
@@ -52,3 +81,16 @@ claude_plugins:
     # Replaces the skills.sh installs (see docs/CLAUDE_PLUGINS.md). Adds a
     # SessionStart hook that injects using-superpowers.
     "superpowers@superpowers-marketplace": true
+    # --- Mirrored from the desktop app (dev set, 2026-12-10) ----------------
+    # The desktop Code tab de-duplicates by plugin name, so having these both
+    # here and on the claude.ai account does not double-load them there.
+    "code-review@claude-plugins-official": true
+    "feature-dev@claude-plugins-official": true
+    "claude-security@claude-plugins-official": true
+    "playwright@claude-plugins-official": true
+    "agent-engineering@agent-engineering": true
+    "mattpocock-skills@mattpocock": true
+    "agent-handoff@agent-handoff": true
+    "humanizer@humanizer": true
+    "audit-suite@orbit-plugin": true
+    "writing-quality@community-agent-plugins": true

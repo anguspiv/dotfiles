@@ -105,6 +105,26 @@ find ~/.claude/skills -maxdepth 1 -lname '*.agents/skills/*' -delete
 rm -rf ~/.agents/skills ~/.agents/.skill-lock.json
 ```
 
+## Desktop app vs CLI
+
+- **Desktop Code tab** reads this same `~/.claude/settings.json`, so it gets
+  everything declared here, plus the claude.ai account plugins. It
+  de-duplicates by plugin name, so a plugin in both places loads once.
+- **Desktop Chat / Cowork** load only the claude.ai account plugins. They
+  cannot be driven from files. Add plugins there through the app.
+- **CLI** loads only what is declared here, unless an account marketplace is
+  added with `claude plugin marketplace add --claudeai <name>`.
+
+Account plugins are per account, and work and home use different accounts.
+So the dev plugins from the desktop are mirrored here from their GitHub
+marketplaces (the "Mirrored from the desktop app" block). The business plugins
+from `anthropics/knowledge-work-plugins` are deliberately not mirrored: each
+one brings several MCP servers that need OAuth. `planning-coordinator` exists
+only in the account's "My Uploads", so it is not portable either.
+
+`claude-security` has one userConfig option to set per machine:
+`/plugin configure claude-security@claude-plugins-official`.
+
 ## What is NOT managed here
 
 `~/.claude/skills/synced/` is written by Claude Code from the signed-in
