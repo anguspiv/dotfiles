@@ -122,8 +122,19 @@ from `anthropics/knowledge-work-plugins` are deliberately not mirrored: each
 one brings several MCP servers that need OAuth. `planning-coordinator` exists
 only in the account's "My Uploads", so it is not portable either.
 
-`claude-security` has one userConfig option to set per machine:
-`/plugin configure claude-security@claude-plugins-official`.
+## Plugin options (userConfig)
+
+Plugin options live in `settings.json` under `pluginConfigs`, and are declared
+in `claude_plugins.config` with the same shape. The modify script merges them
+like the other keys: declared values win, and options configured by hand on one
+machine stay. An option that is not declared shows as unset, so the plugin
+uses its default. Declare any option whose default you do not want.
+
+`claude-security`'s `live_view` is declared `false`. Turned on, the plugin's
+code runs inside Claude Code and reads prompts, scanned files and settings to
+draw a live map during scans.
+
+To see a plugin's options: `claude plugin configure <plugin@marketplace>`.
 
 ## What is NOT managed here
 

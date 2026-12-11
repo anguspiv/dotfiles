@@ -37,9 +37,9 @@ config/vscode/CachedExtensions/
 # Claude Code and AI tool data
 .claude/*
 # ...except settings.json, which is config rather than data. Managed by a
-# modify_ script that merges only extraKnownMarketplaces and enabledPlugins
-# and leaves every other key (model, theme, hooks) exactly as Claude Code
-# wrote it. Everything else under .claude/ - the skills library, plugin
+# modify_ script that merges only the declared keys (plugins, marketplaces,
+# pluginConfigs, permissions.deny, hooks, env) and leaves every other key
+# (model, theme) exactly as Claude Code wrote it. Everything else under .claude/ - the skills library, plugin
 # caches, history, todos - stays unmanaged.
 !.claude/settings.json
 .anthropic/

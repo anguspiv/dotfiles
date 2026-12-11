@@ -29,11 +29,13 @@ printf '%s' "$current" | grep -q '[^[:space:]]' || current='{}'
 printf '%s' "$current" | jq -a \
   --argjson marketplaces '{{ .claude_plugins.marketplaces | toJson }}' \
   --argjson enabled '{{ .claude_plugins.enabled | toJson }}' \
+  --argjson pluginconfig '{{ .claude_plugins.config | default dict | toJson }}' \
   --argjson deny '{{ .claude_permissions.deny | toJson }}' \
   --argjson hooks '{{ .claude_hooks | toJson }}' \
   --argjson env '{{ .claude_env | toJson }}' \
   '.extraKnownMarketplaces = ((.extraKnownMarketplaces // {}) * $marketplaces)
    | .enabledPlugins      = ((.enabledPlugins      // {}) * $enabled)
+   | .pluginConfigs       = ((.pluginConfigs       // {}) * $pluginconfig)
    | .env                 = ((.env                 // {}) * $env)
    | .permissions.deny    = (reduce $deny[] as $rule (.permissions.deny // [];
                                if index([$rule]) then . else . + [$rule] end))

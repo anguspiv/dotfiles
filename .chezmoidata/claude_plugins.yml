@@ -94,3 +94,12 @@ claude_plugins:
     "humanizer@humanizer": true
     "audit-suite@orbit-plugin": true
     "writing-quality@community-agent-plugins": true
+  # Plugin userConfig values, merged into settings.json `pluginConfigs`.
+  # Same shape as `claude plugin configure --values-stdin` writes. Only
+  # declared options are set; options configured by hand on a machine stay.
+  config:
+    "claude-security@claude-plugins-official":
+      options:
+        # Off: no plugin code runs inside Claude Code reading prompts, scanned
+        # files and settings. Scans still work; only the live map is lost.
+        live_view: false
